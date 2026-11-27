@@ -1,7 +1,8 @@
 <script setup>
-import { computed, reactive, ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 
 const posts = ref([])
+const errors = ref([])
 const isModal = ref(false)
 const infoPost = reactive({
   title: '',
@@ -14,6 +15,7 @@ const editedPost = reactive({
 
 
 const postData = function() {
+  if(isNotValidated()) return
   posts.value.unshift({
     title: infoPost.title,
     content: infoPost.content
@@ -49,6 +51,21 @@ const closeModal = function() {
   isModal.value = false
 }
 
+const isNotValidated = function() {
+  errors.value = []
+  if (infoPost.title === '') {
+    errors.value.push('The title field required')
+  }
+  if (infoPost.content === '') {
+    errors.value.push('The content field required')
+  }
+  return errors.value.length > 0
+}
+
+watch(infoPost, () => {
+  errors.value = []
+})
+
 </script>
 
 <template>
@@ -79,7 +96,9 @@ const closeModal = function() {
       <div>
         <a @click.prevent="postData" class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Store Post</a>
       </div>
-
+      <div v-for="error in errors" class="text-red-600">
+        {{ error }}
+      </div>
     </div>
     <div>
       <div v-for="(post, index) in posts" class="bg-white border border-gray-200 p-4 mb-4 flex justify-between">
