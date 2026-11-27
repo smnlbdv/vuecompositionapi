@@ -7,6 +7,10 @@ const infoPost = reactive({
   title: '',
   content: ''
 })
+const editedPost = reactive({
+  title: '',
+  content: ''
+})
 
 
 const postData = function() {
@@ -20,12 +24,25 @@ const postData = function() {
   })
 }
 
-const deletePost = function(post) {
-  posts.value = posts.value.filter(postItem => postItem !== post)
-}
-
 const editPost = function(post) {
   isModal.value = true
+  Object.assign(editedPost, {
+    index: posts.value.indexOf(post),
+    title: post.title,
+    content: post.content
+  })  
+}
+
+const updatePost = function() {
+  Object.assign(posts.value[editedPost.index], {
+    title: editedPost.title,
+    content: editedPost.content
+  })
+  isModal.value = false
+}
+
+const deletePost = function(post) {
+  posts.value = posts.value.filter(postItem => postItem !== post)
 }
 
 const closeModal = function() {
@@ -40,13 +57,13 @@ const closeModal = function() {
     <div class="modal bg-white border border-gray-200 p-4 mb-4">
       <h2 class="mb-5">Редактирование поста</h2>
       <div class="mb-4">
-        <input type="text" placeholder="title" class="p-4 border border-gray-200 w-full">
+        <input v-model="editedPost.title" type="text" placeholder="title" class="p-4 border border-gray-200 w-full">
       </div>
       <div class="mb-4">
-        <textarea placeholder="content" class="p-4 border border-gray-200 w-full"></textarea>
+        <textarea v-model="editedPost.content" placeholder="content" class="p-4 border border-gray-200 w-full"></textarea>
       </div>
       <div>
-        <a class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Store Post</a>
+        <a @click="updatePost" class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Save</a>
       </div>
     </div>
   </div>
