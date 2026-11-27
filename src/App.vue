@@ -1,9 +1,17 @@
 <script setup>
-  let title = 'My site!'
+import { computed, ref } from 'vue';
+
+  let title = ref('My site!')
   const person = {
     name: 'Semen',
     age: 22
   }
+
+  // say hello
+  const sayHello = function() {
+    title.value = 'Helllllooooooooo!'
+  }
+
 </script>
 
 <template>
@@ -17,6 +25,9 @@
     </div>
     <div>
       {{ person.age }}
+    </div>
+    <div>
+      <button type="button" @click="sayHello">Поздороваться</button>
     </div>
   </div>
 
