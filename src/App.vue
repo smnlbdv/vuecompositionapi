@@ -21,7 +21,10 @@ import { computed, reactive, ref } from 'vue';
       title: infoPost.title,
       content: infoPost.content
     })
-    console.log(posts.value);
+    Object.assign(infoPost, {
+      title: '',
+      content: ''
+    })
   }
 
 </script>
@@ -51,6 +54,7 @@ import { computed, reactive, ref } from 'vue';
       <div>
         <a @click.prevent="postData" class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Store Post</a>
       </div>
+      {{ posts }}
     </div>
   </div>
 
