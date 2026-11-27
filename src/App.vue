@@ -1,22 +1,34 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
   let title = ref('My site!')
   const person = {
     name: 'Semen',
     age: 22
   }
+  const infoPost = reactive({
+    title: '',
+    content: ''
+  })
+  const posts = ref([])
 
   // say hello
   const sayHello = function() {
     title.value = 'Helllllooooooooo!'
+  }
+  const postData = function() {
+    posts.value.unshift({
+      title: infoPost.title,
+      content: infoPost.content
+    })
+    console.log(posts.value);
   }
 
 </script>
 
 <template>
 
-  <div class="w-1/2 mx-auto p-4 flex flex-col">
+  <div class="w-1/2 mx-auto p-4 flex flex-col ">
     <div>
       {{ title }}
     </div>
@@ -26,8 +38,19 @@ import { computed, ref } from 'vue';
     <div>
       {{ person.age }}
     </div>
-    <div>
-      <button type="button" @click="sayHello">Поздороваться</button>
+    
+    <button class="text-left" type="button" @click="sayHello">Поздороваться</button>
+
+    <div class="bg-white border border-gray-200 p-4">
+      <div class="mb-4">
+        <input v-model="infoPost.title" type="text" placeholder="title" class="p-4 border border-gray-200 w-full">
+      </div>
+      <div class="mb-4">
+        <textarea v-model="infoPost.content" placeholder="content" class="p-4 border border-gray-200 w-full"></textarea>
+      </div>
+      <div>
+        <a @click.prevent="postData" class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Store Post</a>
+      </div>
     </div>
   </div>
 
