@@ -44,7 +44,7 @@ import { computed, reactive, ref } from 'vue';
     
     <button class="text-left" type="button" @click="sayHello">Поздороваться</button>
 
-    <div class="bg-white border border-gray-200 p-4">
+    <div class="bg-white border border-gray-200 p-4 mb-4">
       <div class="mb-4">
         <input v-model="infoPost.title" type="text" placeholder="title" class="p-4 border border-gray-200 w-full">
       </div>
@@ -54,8 +54,16 @@ import { computed, reactive, ref } from 'vue';
       <div>
         <a @click.prevent="postData" class="inline-block px-3 py-3 bg-sky-600 border border-sky-700 text-white" href="#">Store Post</a>
       </div>
-      {{ posts }}
+
     </div>
+
+    <div>
+      <div v-for="post in posts" class="bg-white border border-gray-200 p-4 mb-4">
+        <h3>Название поста: {{ post.title }}</h3>
+        <p>Контент: {{ post.content }}</p>
+      </div>
+    </div>
+
   </div>
 
 </template>
