@@ -2,6 +2,14 @@
 import { computed, provide, reactive, ref, watch } from 'vue';
 import PostItem from './components/post/postItem.vue';
 
+// 1.Options
+// 2.Hook
+// 3.Data
+// 4.Computed
+// 5.Provide/inject
+// 6.Method
+// 7.Watch
+
 const posts = ref([])
 const errors = ref([])
 const isModal = ref(false)
@@ -15,11 +23,11 @@ const editedPost = reactive({
   title: '',
   content: ''
 })
+const favoredPosts = computed(() => posts.value.filter(postItem => postItem.is_favored === true))
+
 provide('posts', posts)
 provide('editedPost', editedPost)
 provide('isModal', isModal)
-
-const favoredPosts = computed(() => posts.value.filter(postItem => postItem.is_favored === true))
 
 const postData = function() {
   if(isNotValidated()) return
