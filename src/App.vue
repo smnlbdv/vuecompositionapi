@@ -7,14 +7,16 @@ const errors = ref([])
 const isModal = ref(false)
 const infoPost = reactive({
   title: '',
-  content: ''
+  content: '',
+  is_favored: false
 })
 const editedPost = reactive({
   title: '',
   content: ''
 })
-
 provide('posts', posts)
+
+const favoredPosts = computed(() => posts.value.filter(postItem => postItem.is_favored === true))
 
 const postData = function() {
   if(isNotValidated()) return
@@ -98,8 +100,13 @@ watch(infoPost, () => {
         {{ error }}
       </div>
     </div>
-    <div>
-      <PostItem v-for="post in posts" :post="post" @edit-post="editPost" @delete-post="deletePost"></PostItem>
+    <div class="flex">
+      <div class="w-1/2 mr-4">
+        <PostItem v-for="post in posts" :post="post" @edit-post="editPost"></PostItem>
+      </div>
+      <div class="w-1/2">
+        <PostItem v-for="post in favoredPosts" :post="post"></PostItem>
+      </div>
     </div>
   </div>
 
