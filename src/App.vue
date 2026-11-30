@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, provide, reactive, ref, watch } from 'vue';
 import PostItem from './components/post/postItem.vue';
 
 const posts = ref([])
@@ -14,6 +14,7 @@ const editedPost = reactive({
   content: ''
 })
 
+provide('posts', posts)
 
 const postData = function() {
   if(isNotValidated()) return
@@ -42,10 +43,6 @@ const updatePost = function() {
     content: editedPost.content
   })
   isModal.value = false
-}
-
-const deletePost = function(post) {
-  posts.value = posts.value.filter(postItem => postItem !== post)
 }
 
 const closeModal = function() {
