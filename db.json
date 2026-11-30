@@ -1,0 +1,19 @@
+{
+    "post": [
+        {
+            "id": 1,
+            "title": "My title 1",
+            "content": "My content 1"
+        },
+        {
+            "id": 2,
+            "title": "My title 2",
+            "content": "My content 2"
+        },
+        {
+            "id": 3,
+            "title": "My title 3",
+            "content": "My content 3"
+        }
+    ]
+}
