@@ -15,6 +15,8 @@ const editedPost = reactive({
   content: ''
 })
 provide('posts', posts)
+provide('editedPost', editedPost)
+provide('isModal', isModal)
 
 const favoredPosts = computed(() => posts.value.filter(postItem => postItem.is_favored === true))
 
@@ -28,15 +30,6 @@ const postData = function() {
     title: '',
     content: ''
   })
-}
-
-const editPost = function(post) {
-  isModal.value = true
-  Object.assign(editedPost, {
-    index: posts.value.indexOf(post),
-    title: post.title,
-    content: post.content
-  })  
 }
 
 const updatePost = function() {
