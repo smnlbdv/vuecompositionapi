@@ -5,6 +5,7 @@ import PostItem from './components/post/postItem.vue';
 const posts = ref([])
 const errors = ref([])
 const isModal = ref(false)
+const fileInput = ref(null)
 const infoPost = reactive({
   title: '',
   content: '',
@@ -30,6 +31,7 @@ const postData = function() {
     title: '',
     content: ''
   })
+  fileInput.value.value = null
 }
 
 const updatePost = function() {
@@ -82,6 +84,9 @@ watch(infoPost, () => {
     <div class="bg-white border border-gray-200 p-4 mb-4">
       <div class="mb-4">
         <input v-model="infoPost.title" type="text" placeholder="title" class="p-4 border border-gray-200 w-full">
+      </div>
+      <div class="mb-4">
+        <input  ref="fileInput" type="file" class="p-4 border border-gray-200 w-full">
       </div>
       <div class="mb-4">
         <textarea v-model="infoPost.content" placeholder="content" class="p-4 border border-gray-200 w-full"></textarea>
