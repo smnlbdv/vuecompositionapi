@@ -13,7 +13,6 @@ defineOptions({
                 <router-link class="bg-gray-400 border-b border border-gray-200 block p-2" :to="{name: 'admin.dashboard.index'}">DASHBOARD</router-link>
                 <router-link class="bg-gray-400 border-b border border-gray-200 block p-2" :to="{name: 'admin.posts.index'}">POSTS</router-link>
             </aside>
-
             <article class="bg-gray-50 w-3/4 p-4">
                 <slot />
             </article>
