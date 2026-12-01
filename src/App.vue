@@ -15,6 +15,7 @@ const route = useRoute()
 router.isReady().then(() => {
   isAdmin.value = route.name.split('.')[0] === 'admin'
 })
+
 </script>
 
 <template>
