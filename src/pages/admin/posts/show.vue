@@ -3,30 +3,22 @@ defineOptions({
     name: 'Show'
 })
 
-import axios from 'axios';
+import { usePostStore } from '@/stores/post';
 import { onMounted, reactive, ref } from 'vue';
-import { useRoute } from 'vue-router';
 
 onMounted(()  => {
-    getPost()
+    postStore.getPost()
 })
 
-const post = reactive({})
-const route = useRoute()
-
-const getPost = function() {
-    axios.get(`http://localhost:3000/post/${route.params.id}`)
-        .then(res => Object.assign(post, res.data))
-        .catch()
-}
+const postStore = usePostStore()
 
 </script>
 
 <template>
     <div>
         <p>POST</p>
-        {{ post.title }}
-        {{ post.content }}
+        {{ postStore.post.title }}
+        {{ postStore.post.content }}
     </div>
 </template>
 

@@ -1,10 +1,4 @@
 {
-  "post": [
-    {
-      "title": "2",
-      "content": "2",
-      "id": "Qw8SOCPOPJQ"
-    }
-  ],
+  "post": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
