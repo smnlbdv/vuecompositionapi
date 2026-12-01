@@ -5,19 +5,23 @@ const router = createRouter({
     routes: [
         {
             path: '/admin/dashboard',
-            component: () =>  import ('@/pages/admin/dashboard/index.vue')
+            component: () =>  import ('@/pages/admin/dashboard/index.vue'),
+            name: 'admin.dashboard.index'
         },
         {
             path: '/admin/posts',
-            component: () => import ('@/pages/admin/posts/index.vue')
+            component: () => import ('@/pages/admin/posts/index.vue'),
+            name: 'admin.posts.index'
         },
         {
             path: '/dashboard',
-            component: () =>  import ('@/pages/dashboard/index.vue')
+            component: () =>  import ('@/pages/dashboard/index.vue'),
+            name: 'dashboard.index'
         },
         {
             path: '/posts',
-            component: () => import ('@/pages/posts/index.vue')
+            component: () => import ('@/pages/posts/index.vue'),
+            name: 'posts.index'
         }
     ]
 }) 
