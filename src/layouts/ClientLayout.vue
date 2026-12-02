@@ -5,17 +5,35 @@ defineOptions({
 </script>
 
 <template>
+    <div class="min-h-screen bg-zinc-50 text-zinc-900">
+        <header class="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/85 backdrop-blur-xl">
+            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+                <router-link :to="{ name: 'posts.index' }" class="group flex items-center gap-3">
+                    <span class="grid size-9 place-items-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 transition-transform duration-300 group-hover:-rotate-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75V3m0 3.75a5.25 5.25 0 0 1 5.25 5.25M12 6.75A5.25 5.25 0 0 0 6.75 12M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                        </svg>
+                    </span>
+                    <span class="text-base font-semibold tracking-tight">mini<span class="text-indigo-600">blog</span></span>
+                </router-link>
 
-    <div>
-        <header class="text-center pb-5">CLIENT LAYOUT</header>
-        <section>
+                <nav class="flex items-center gap-1 text-sm font-medium">
+                    <router-link :to="{ name: 'posts.index' }" class="rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900">Публикации</router-link>
+                    <router-link :to="{ name: 'dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Дашборд</router-link>
+                    <a href="/admin/posts" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Админка</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
             <slot />
-        </section>
+        </main>
+
+        <footer class="border-t border-zinc-200 bg-white">
+            <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                <span>© 2026 mini<span class="font-medium text-zinc-700">blog</span></span>
+                <span>Сделано на Vue 3 · Tailwind CSS</span>
+            </div>
+        </footer>
     </div>
-
-
 </template>
-
-<style scoped>
-
-</style>

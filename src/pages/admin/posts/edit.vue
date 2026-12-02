@@ -16,14 +16,28 @@ const postStore = usePostStore()
 </script>
 
 <template>
-    <h2>EDIT POST</h2>
-    <div class="flex flex-col mt-5">
-        <input v-model="postStore.post.title" class="border border-gray-200 p-4 w-full" type="text" placeholder="title">
-        <textarea v-model="postStore.post.content" class="border border-gray-200 p-4 w-full mt-2" placeholder="content"></textarea>
-        <a @click.prevent="postStore.updatePost" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition mt-5 hover:bg-indigo-700 mb-2 w-fit" href="#">UPDATE POST</a>
+    <div class="mx-auto max-w-2xl space-y-6">
+        <header>
+            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Публикации</p>
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Редактирование</h1>
+            <p class="mt-2 text-sm text-slate-500">Внесите изменения и сохраните.</p>
+        </header>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div class="space-y-5">
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700">Заголовок</label>
+                    <input v-model="postStore.post.title" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" type="text" placeholder="Заголовок">
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700">Содержание</label>
+                    <textarea v-model="postStore.post.content" rows="8" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" placeholder="Текст публикации…"></textarea>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a @click.prevent="postStore.updatePost" class="inline-flex cursor-pointer items-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700" href="#">Сохранить</a>
+                    <router-link :to="{ name: 'admin.posts.index' }" class="inline-flex items-center rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50">Отмена</router-link>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
-
-<style scoped>
-
-</style>

@@ -1,0 +1,8 @@
+/* Regular */
+@font-face {
+    font-display: swap;
+    font-family: "Riverhack";
+    font-style: normal;
+    font-weight: normal;
+    src: url('./RIVERHACK_CYR.otf') format('truetype');
+}
