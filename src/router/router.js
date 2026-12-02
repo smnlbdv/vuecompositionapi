@@ -45,6 +45,11 @@ const router = createRouter({
             component: () => import ('@/pages/posts/index.vue'),
             name: 'posts.index'
         },
+        {
+            path: '/posts/:id',
+            component: () => import ('@/pages/admin/posts/show.vue'),
+            name: 'posts.show'
+        },
         // { 
         //     path: '/:pathMatch(.*)*',
         //     name: 'not-found', component: () => import('@/pages/NotFound.vue')

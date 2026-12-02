@@ -20,7 +20,7 @@ defineOptions({
                 <nav class="flex items-center gap-1 text-sm font-medium">
                     <router-link :to="{ name: 'posts.index' }" class="rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900">Публикации</router-link>
                     <router-link :to="{ name: 'dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Дашборд</router-link>
-                    <a href="/admin/posts" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Админка</a>
+                    <router-link :to="{name: 'admin.dashboard.index'}" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Админка</router-link>
                 </nav>
             </div>
         </header>
@@ -29,7 +29,7 @@ defineOptions({
             <slot />
         </main>
 
-        <footer class="border-t border-zinc-200 bg-white">
+        <footer class="absolute bottom-0 w-full border-t border-zinc-200 bg-white">
             <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                 <span>© 2026 mini<span class="font-medium text-zinc-700">blog</span></span>
                 <span>Сделано на Vue 3 · Tailwind CSS</span>

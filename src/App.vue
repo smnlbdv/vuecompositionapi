@@ -1,20 +1,15 @@
 <script setup>
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute} from 'vue-router';
 import AdminLayout from './layouts/AdminLayout.vue';
 import ClientLayout from './layouts/ClientLayout.vue';
-import { ref } from 'vue';
+import { computed } from 'vue';
 
 defineOptions({
   name: 'App'
 })
 
-const isAdmin = ref(false)
-const router = useRouter()
 const route = useRoute()
-
-router.isReady().then(() => {
-  isAdmin.value = route.name.split('.')[0] === 'admin'
-})
+const isAdmin = computed(() => route.name?.split('.')[0] === 'admin' ?? false)
 
 </script>
 

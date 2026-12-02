@@ -1,13 +1,13 @@
 import { http } from '@/api/http'
-import axios from 'axios'
 import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
 
+const route = useRoute()
 
 export const usePostStore = defineStore('posts', {
   state: () => ({
     posts: [],
-    post: {}
+    post: {},
   }),
   actions: {
     getPosts() {
