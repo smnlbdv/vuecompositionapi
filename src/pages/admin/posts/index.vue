@@ -4,7 +4,7 @@ defineOptions({
 })
 
 import { usePostStore } from '@/stores/post';
-import { onMounted, ref } from 'vue';
+import { onMounted } from 'vue';
 
 onMounted(()  => {
     postStore.getPosts()

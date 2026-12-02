@@ -1,25 +1,19 @@
 <script setup>
-import axios from 'axios';
+import { usePostStore } from '@/stores/post';
 import { onMounted, ref } from 'vue';
 
 onMounted(()  => {
-    getPosts()
+    postStore.getPosts()
 })
 
-const posts = ref([])
-
-const getPosts = function() {
-    axios.get('http://localhost:3000/post')
-        .then(res => posts.value.push(...res.data))
-        .catch()
-}
+const postStore = usePostStore()
 
 </script>
 
 <template>
     <div>
         <p>POSTS</p>
-        <div v-for="post in posts">
+        <div v-for="post in postStore.posts">
             <h3>{{ post.title }}</h3>
             <p>{{ post.content }}</p>
         </div>

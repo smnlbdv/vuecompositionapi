@@ -3,6 +3,13 @@ import { createRouter, createWebHistory } from "vue-router";
 const router = createRouter({
     history: createWebHistory(),
     routes: [
+        {   
+            path: '/',
+            redirect: { 
+                name: 'posts.index',
+                component: () =>  import ('@/pages/posts/index.vue')
+            }
+        },
         {
             path: '/admin/dashboard',
             component: () =>  import ('@/pages/admin/dashboard/index.vue'),
@@ -37,7 +44,11 @@ const router = createRouter({
             path: '/posts',
             component: () => import ('@/pages/posts/index.vue'),
             name: 'posts.index'
-        }
+        },
+        // { 
+        //     path: '/:pathMatch(.*)*',
+        //     name: 'not-found', component: () => import('@/pages/NotFound.vue')
+        // }
     ]
 }) 
 

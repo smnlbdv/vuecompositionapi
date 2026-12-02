@@ -1,4 +1,15 @@
 {
-  "post": [],
+  "post": [
+    {
+      "title": "6666666666",
+      "content": "6666666666666",
+      "id": "yDrI6P1NFck"
+    },
+    {
+      "title": "1",
+      "content": "1",
+      "id": "qaV1DJQwpyg"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
