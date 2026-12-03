@@ -1,7 +1,18 @@
 <script setup>
+import { useAuthStore } from '@/stores/auth'
+import { useRouter } from 'vue-router'
+
 defineOptions({
     name: 'AdminLayout'
 })
+
+const authStore = useAuthStore()
+const router = useRouter()
+
+async function logout() {
+    authStore.logout()
+    await router.push({ name: 'auth.login' })
+}
 </script>
 
 <template>
@@ -52,10 +63,19 @@ defineOptions({
                     <span class="text-slate-300">/</span>
                     <span class="font-medium text-slate-700">mini blog</span>
                 </div>
-                <span class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
-                    <span class="size-1.5 rounded-full bg-indigo-500"></span>
-                    ADMIN
-                </span>
+                <div class="flex items-center gap-3">
+                    <div class="hidden text-right leading-tight sm:block">
+                        <p class="text-sm font-medium text-slate-700">{{ authStore.user?.name }}</p>
+                        <p class="text-xs text-slate-400">{{ authStore.user?.email }}</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                        <span class="size-1.5 rounded-full bg-indigo-500"></span>
+                        ADMIN
+                    </span>
+                    <button type="button" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-rose-300 hover:text-rose-600" @click="logout">
+                        Выйти
+                    </button>
+                </div>
             </header>
 
             <main class="mx-auto w-full max-w-6xl flex-1 p-6 sm:p-8">

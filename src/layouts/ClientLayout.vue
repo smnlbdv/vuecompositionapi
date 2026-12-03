@@ -1,7 +1,19 @@
 <script setup>
+// Шапка клиентской части: показывает состояние авторизации из Pinia.
+import { useAuthStore } from '@/stores/auth'
+import { useRouter } from 'vue-router'
+
 defineOptions({
     name: 'ClientLayout'
 })
+
+const authStore = useAuthStore()
+const router = useRouter()
+
+async function logout() {
+    authStore.logout()
+    await router.push({ name: 'posts.index' })
+}
 </script>
 
 <template>
@@ -18,8 +30,15 @@ defineOptions({
                 </router-link>
 
                 <nav class="flex items-center gap-1 text-sm font-medium">
-                    <!-- <router-link :to="{ name: 'dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Дашборд</router-link> -->
-                    <router-link :to="{name: 'admin.dashboard.index'}" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Войти</router-link>
+                    <template v-if="authStore.isAuthenticated">
+                        <span class="hidden px-2 text-zinc-500 sm:block" :title="authStore.user?.email">Приветствуем, {{ authStore.user?.name }}!</span>
+                        <router-link :to="{ name: 'admin.dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Панель</router-link>
+                        <button type="button" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-rose-300 hover:text-rose-600" @click="logout">Выйти</button>
+                    </template>
+                    <template v-else>
+                        <router-link :to="{ name: 'auth.register' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Регистрация</router-link>
+                        <router-link :to="{ name: 'auth.login' }" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Войти</router-link>
+                    </template>
                 </nav>
             </div>
         </header>

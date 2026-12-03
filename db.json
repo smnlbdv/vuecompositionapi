@@ -1,4 +1,13 @@
 {
+  "users": [
+    {
+      "name": "Семён",
+      "email": "lbdw.smn@gmail.com",
+      "password": "qwertyuiop[]",
+      "createdAt": "2026-12-03T18:57:18.093Z",
+      "id": "XbS1qXZXfeo"
+    }
+  ],
   "post": [
     {
       "id": "1",
