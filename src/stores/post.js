@@ -7,12 +7,19 @@ const route = useRoute()
 export const usePostStore = defineStore('posts', {
   state: () => ({
     posts: [],
+    postsIndex: [],
     post: {},
   }),
   actions: {
     getPosts() {
         http.get('/post')
             .then(res => this.posts = res.data)
+    },
+    getPostsIndex(page, perPage) {
+        http.get(`/post?_page=${page}&_per_page=${perPage}`)
+            .then(res => {
+                this.postsIndex = res.data.data
+            })
     },
     getPost() {
         http.get(`/post/${useRoute().params.id}`)

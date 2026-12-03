@@ -1,12 +1,21 @@
 <script setup>
 import { usePostStore } from '@/stores/post';
-import { onMounted, ref } from 'vue';
+import { Paginator } from 'primevue';
+import { onMounted, ref, watch } from 'vue';
 
 onMounted(()  => {
-    postStore.getPosts()
+    postStore.getPosts() 
 })
 
 const postStore = usePostStore()
+const first = ref(0);
+const rows = ref(10);
+
+watch(first, () => {
+    const page = first.value / rows.value + 1;
+    postStore.getPostsIndex(page, rows.value)
+}, {immediate: true})
+
 
 </script>
 
@@ -43,7 +52,7 @@ const postStore = usePostStore()
             </div>
 
             <div v-if="postStore.posts.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <article v-for="post in postStore.posts" class="group flex min-h-56 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-zinc-200/70">
+                <article v-for="post in postStore.postsIndex" class="group flex min-h-56 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-zinc-200/70">
                     <div class="h-1 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300 group-hover:w-16"></div>
                     <span class="mt-5 w-fit rounded-md bg-zinc-100 px-2 py-1 font-mono text-[11px] text-zinc-500">#{{ post.id }}</span>
                     <h3 class="mt-3 text-lg font-semibold leading-snug tracking-tight text-zinc-900">{{ post.title }}</h3>
@@ -64,6 +73,7 @@ const postStore = usePostStore()
                 <p class="mt-1 text-sm text-zinc-500">Добавьте первую запись в админ-панели.</p>
             </div>
         </section>
+        <Paginator class="paginator" v-model:first="first" v-model:rows="rows" :totalRecords="postStore.posts.length" />
     </div>
 </template>
 

@@ -5,7 +5,7 @@ defineOptions({
 </script>
 
 <template>
-    <div class="min-h-screen bg-zinc-50 text-zinc-900">
+    <div class="relative flex flex-col justify-between min-h-screen bg-zinc-50 text-zinc-900">
         <header class="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/85 backdrop-blur-xl">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
                 <router-link :to="{ name: 'posts.index' }" class="group flex items-center gap-3">
@@ -18,18 +18,17 @@ defineOptions({
                 </router-link>
 
                 <nav class="flex items-center gap-1 text-sm font-medium">
-                    <router-link :to="{ name: 'posts.index' }" class="rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900">Публикации</router-link>
-                    <router-link :to="{ name: 'dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Дашборд</router-link>
-                    <router-link :to="{name: 'admin.dashboard.index'}" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Админка</router-link>
+                    <!-- <router-link :to="{ name: 'dashboard.index' }" class="hidden rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 sm:block">Дашборд</router-link> -->
+                    <router-link :to="{name: 'admin.dashboard.index'}" class="ml-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600">Войти</router-link>
                 </nav>
             </div>
         </header>
 
-        <main class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <main class="w-full mb-auto mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
             <slot />
         </main>
 
-        <footer class="absolute bottom-0 w-full border-t border-zinc-200 bg-white">
+        <footer class="w-full border-t border-zinc-200 bg-white">
             <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                 <span>© 2026 mini<span class="font-medium text-zinc-700">blog</span></span>
                 <span>Сделано на Vue 3 · Tailwind CSS</span>

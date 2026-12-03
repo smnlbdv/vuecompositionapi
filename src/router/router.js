@@ -36,18 +36,13 @@ const router = createRouter({
             name: 'admin.posts.edit'
         },
         {
-            path: '/dashboard',
-            component: () =>  import ('@/pages/dashboard/index.vue'),
-            name: 'dashboard.index'
-        },
-        {
             path: '/posts',
             component: () => import ('@/pages/posts/index.vue'),
             name: 'posts.index'
         },
         {
             path: '/posts/:id',
-            component: () => import ('@/pages/admin/posts/show.vue'),
+            component: () => import ('@/pages/posts/show.vue'),
             name: 'posts.show'
         },
         // { 

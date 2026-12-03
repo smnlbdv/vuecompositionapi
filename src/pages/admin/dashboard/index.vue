@@ -1,46 +1,64 @@
 <script setup>
-defineOptions({
-    name: 'Index'
-})
+  
 </script>
 
 <template>
     <div class="space-y-8">
-        <header class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Админ-панель</p>
-                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Дашборд</h1>
-                <p class="mt-2 text-sm text-slate-500">Управляйте контентом блога в одном месте.</p>
-            </div>
-            <router-link :to="{ name: 'admin.posts.create' }" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
-                Новый пост
-            </router-link>
+        <header>
+            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Обзор</p>
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-zinc-900">Дашборд</h1>
+            <p class="mt-2 text-sm text-zinc-500">Короткая сводка по вашему блогу.</p>
         </header>
 
-        <div class="grid gap-5 sm:grid-cols-2">
-            <router-link :to="{ name: 'admin.posts.index' }" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
-                <span class="grid size-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                    </svg>
-                </span>
-                <h2 class="mt-5 font-semibold text-slate-900">Публикации</h2>
-                <p class="mt-1 text-sm text-slate-500">Список записей, редактирование и удаление.</p>
-                <span class="mt-4 inline-block text-xs font-semibold text-indigo-600">Открыть →</span>
-            </router-link>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <div class="flex items-start justify-between">
+                    <span class="grid size-10 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                    </span>
+                    <span class="text-xs font-medium text-zinc-400">всего</span>
+                </div>
+                <p class="mt-5 text-sm font-medium text-zinc-500">Публикаций</p>
+                <p class="mt-1 text-3xl font-semibold tracking-tight text-zinc-900">—</p>
+            </div>
 
-            <a href="/posts" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
-                <span class="grid size-11 place-items-center rounded-xl bg-sky-50 text-sky-600 transition group-hover:bg-sky-600 group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                    </svg>
-                </span>
-                <h2 class="mt-5 font-semibold text-slate-900">Публичный сайт</h2>
-                <p class="mt-1 text-sm text-slate-500">Посмотреть, как обновления выглядят для читателей.</p>
-                <span class="mt-4 inline-block text-xs font-semibold text-sky-600">Открыть →</span>
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <div class="flex items-start justify-between">
+                    <span class="grid size-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.307a11.95 11.95 0 0 1 5.814-5.519l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.941" />
+                        </svg>
+                    </span>
+                    <span class="text-xs font-medium text-zinc-400">сегодня</span>
+                </div>
+                <p class="mt-5 text-sm font-medium text-zinc-500">Активность</p>
+                <p class="mt-1 text-3xl font-semibold tracking-tight text-zinc-900">—</p>
+            </div>
+
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <div class="flex items-start justify-between">
+                    <span class="grid size-10 place-items-center rounded-xl bg-sky-50 text-sky-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                        </svg>
+                    </span>
+                    <span class="text-xs font-medium text-zinc-400">статус</span>
+                </div>
+                <p class="mt-5 text-sm font-medium text-zinc-500">Автор</p>
+                <p class="mt-1 text-xl font-semibold tracking-tight text-zinc-900">Вы</p>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:flex sm:items-center sm:justify-between">
+            <div>
+                <h2 class="font-semibold text-zinc-900">Хотите написать новую заметку?</h2>
+                <p class="mt-1 text-sm text-zinc-500">Перейдите в админ-панель и добавьте публикацию.</p>
+            </div>
+            <a href="/admin/posts/create" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 sm:mt-0">
+                Создать пост
+                <span aria-hidden="true">→</span>
             </a>
         </div>
     </div>
