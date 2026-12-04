@@ -89,7 +89,7 @@ async function onSubmit() {
 <template>
     <div class="mx-auto max-w-md">
         <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
-            <div class="border-b border-zinc-100 bg-zinc-50/70 px-6 py-8 sm:px-10">
+            <div class="border-b border-zinc-100 bg-zinc-50/70 px-5 py-7 sm:px-10 sm:py-8">
                 <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-indigo-600">
                     <span class="size-1.5 rounded-full bg-indigo-500"></span>
                     Вход
@@ -102,7 +102,7 @@ async function onSubmit() {
                 </p>
             </div>
 
-            <form class="space-y-5 px-6 py-8 sm:px-10" novalidate @submit.prevent="onSubmit">
+            <form class="space-y-5 px-5 py-7 sm:px-10 sm:py-8" novalidate @submit.prevent="onSubmit">
                 <div v-if="serverError" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
                     {{ serverError }}
                 </div>

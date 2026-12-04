@@ -114,7 +114,7 @@ async function onSubmit() {
 <template>
     <div class="mx-auto max-w-xl">
         <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
-            <div class="border-b border-zinc-100 bg-zinc-50/70 px-6 py-8 sm:px-10">
+            <div class="border-b border-zinc-100 bg-zinc-50/70 px-5 py-7 sm:px-10 sm:py-8">
                 <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-indigo-600">
                     <span class="size-1.5 rounded-full bg-indigo-500"></span>
                     Аккаунт
@@ -128,7 +128,7 @@ async function onSubmit() {
             </div>
 
             <!-- Успешная регистрация -->
-            <div v-if="success" class="px-6 py-10 text-center sm:px-10">
+            <div v-if="success" class="px-5 py-9 text-center sm:px-10 sm:py-10">
                 <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-7">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
@@ -151,7 +151,7 @@ async function onSubmit() {
             </div>
 
             <!-- Форма -->
-            <form v-else class="space-y-5 px-6 py-8 sm:px-10" novalidate @submit.prevent="onSubmit">
+            <form v-else class="space-y-5 px-5 py-7 sm:px-10 sm:py-8" novalidate @submit.prevent="onSubmit">
                 <div v-if="serverError" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
                     {{ serverError }}
                 </div>

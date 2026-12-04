@@ -21,23 +21,23 @@ watch(first, () => {
 
 <template>
     <div class="space-y-12">
-        <section class="relative overflow-hidden rounded-3xl bg-slate-900 px-7 py-12 text-white shadow-2xl shadow-slate-900/15 sm:px-12 sm:py-16">
+        <section class="relative overflow-hidden rounded-3xl bg-slate-900 px-5 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-10 sm:py-14 lg:px-12 lg:py-16">
             <div class="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-indigo-500/25 blur-3xl"></div>
             <div class="pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full bg-sky-500/10 blur-3xl"></div>
 
-            <div class="relative max-w-2xl">
+            <div class="relative z-10 max-w-2xl">
                 <span class="uppercase inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-indigo-200 backdrop-blur">
                     <span class="size-1.5 rounded-full bg-emerald-400"></span>
                     Блог о важном
                 </span>
-                <h1 class="title-page mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">Идеи, которые<br><span class="text-indigo-400">стоит записать</span></h1>
-                <p class="mt-5 max-w-lg text-base leading-5 text-slate-300">Короткие заметки и размышления. Листайте ленту или загляните в админ-панель, чтобы добавить свою публикацию.</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#feed" class="rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-900/30 transition hover:bg-indigo-400">Смотреть публикации</a>
-                    <router-link :to="{name: 'admin.posts.create'}" class="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">Написать пост</router-link>
+                <h1 class="title-page mt-6 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">Идеи, которые<br><span class="text-indigo-400">стоит записать</span></h1>
+                <p class="mt-5 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base sm:leading-6">Короткие заметки и размышления. Листайте ленту или загляните в админ-панель, чтобы добавить свою публикацию.</p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href="#feed" class="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-900/30 transition hover:bg-indigo-400">Смотреть публикации</a>
+                    <router-link :to="{name: 'admin.posts.create'}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">Написать пост</router-link>
                 </div>
             </div>
-            <img class="absolute h-110 top-0 -right-15" src="@/assets/main-bg.png" alt="Фон" />
+            <img class="pointer-events-none absolute -right-15 top-0 hidden h-110 select-none lg:block" src="@/assets/main-bg.png" alt="" />
         </section>
 
         <section id="feed" class="scroll-mt-24">
@@ -51,12 +51,12 @@ watch(first, () => {
                 </span>
             </div>
 
-            <div v-if="postStore.posts.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <article v-for="post in postStore.postsIndex" class="group flex min-h-56 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-zinc-200/70">
+            <div v-if="postStore.posts.length" class="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <article v-for="post in postStore.postsIndex" class="group flex min-h-56 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-zinc-200/70 sm:p-6">
                     <div class="h-1 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300 group-hover:w-16"></div>
                     <span class="mt-5 w-fit rounded-md bg-zinc-100 px-2 py-1 font-mono text-[11px] text-zinc-500">#{{ post.id }}</span>
-                    <h3 class="mt-3 text-lg font-semibold leading-snug tracking-tight text-zinc-900">{{ post.title }}</h3>
-                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-500">{{ post.content }}</p>
+                    <h3 class="mt-3 break-words text-lg font-semibold leading-snug tracking-tight text-zinc-900">{{ post.title }}</h3>
+                    <p class="mt-2 line-clamp-3 break-words text-sm leading-relaxed text-zinc-500">{{ post.content }}</p>
                     <router-link class="font-medium text-slate-900 underline-offset-4 transition hover:text-indigo-600 hover:underline" :to="{name: 'posts.show', params: {id: post.id}}">
                         <span class="mt-auto pt-5 text-xs font-semibold text-indigo-600 opacity-0 transition group-hover:opacity-100">Читать далее →</span>
                     </router-link>

@@ -19,10 +19,10 @@ const postStore = usePostStore()
         <header class="flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Контент</p>
-                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Публикации</h1>
+                <h1 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">Публикации</h1>
                 <p class="mt-2 text-sm text-slate-500">Все записи блога: просмотр, редактирование и удаление.</p>
             </div>
-            <router-link class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700" :to="{name: 'admin.posts.create'}">
+            <router-link class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:w-auto" :to="{name: 'admin.posts.create'}">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
@@ -32,7 +32,7 @@ const postStore = usePostStore()
 
         <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-slate-200">
+                <table class="min-w-[640px] divide-y divide-slate-200">
                     <thead class="bg-slate-50/80">
                         <tr>
                             <th class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">ID</th>

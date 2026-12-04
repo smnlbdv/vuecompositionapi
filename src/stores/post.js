@@ -21,9 +21,10 @@ export const usePostStore = defineStore('posts', {
                 this.postsIndex = res.data.data
             })
     },
-    getPost() {
-        http.get(`/post/${useRoute().params.id}`)
-        .then(res => this.post = res.data)
+    getPost(postId) {
+        const id = postId ?? useRoute().params.id
+        return http.get(`/post/${id}`)
+            .then(res => this.post = res.data)
     },
     storePost() {
         http.post('/post', this.post)

@@ -1,10 +1,12 @@
 {
-  "name": "vuecompositionapi",
-  "version": "0.0.0",
+  "name": "miniblog",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "MiniBlog — пет-проект на Vue 3: блог с админ-панелью, авторизацией и пагинацией.",
   "scripts": {
     "dev": "vite",
+    "db": "json-server db.json --port 3000",
     "build": "vite build",
     "preview": "vite preview"
   },

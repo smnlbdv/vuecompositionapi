@@ -14,38 +14,52 @@ body {
 }
 
 /* PrimeVue Paginator — приводим к общему стилю сайта */
-.paginator .p-paginator {
-  @apply mx-auto flex w-fit items-center justify-center gap-1 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm;
+.p-paginator.p-component {
+  @apply mx-auto flex w-fit max-w-full items-center justify-center gap-1 overflow-x-auto rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm;
   font-family: inherit;
 }
 
-.paginator .p-paginator .p-paginator-content,
-.paginator .p-paginator .p-paginator-pages {
+.p-paginator .p-paginator-content,
+.p-paginator .p-paginator-pages {
   @apply flex items-center gap-1;
 }
 
-.paginator .p-paginator .p-paginator-first,
-.paginator .p-paginator .p-paginator-prev,
-.paginator .p-paginator .p-paginator-next,
-.paginator .p-paginator .p-paginator-last,
-.paginator .p-paginator .p-paginator-page {
-  @apply inline-flex size-10 items-center justify-center rounded-xl text-sm font-semibold text-zinc-600 transition-colors duration-200;
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-last,
+.p-paginator .p-paginator-page {
+  @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-zinc-600 transition-colors duration-200;
 }
 
-.paginator .p-paginator button:hover:not(:disabled):not(.p-disabled) {
+.p-paginator button:hover:not(:disabled):not(.p-disabled) {
   @apply bg-zinc-100 text-indigo-600;
 }
 
-.paginator .p-paginator .p-paginator-page.p-paginator-page-selected,
-.paginator .p-paginator .p-paginator-page.p-paginator-page-selected:hover {
+.p-paginator .p-paginator-page.p-paginator-page-selected,
+.p-paginator .p-paginator-page.p-paginator-page-selected:hover {
   @apply bg-indigo-600 text-white shadow-md shadow-indigo-600/30;
 }
 
-.paginator .p-paginator .p-disabled {
+.p-paginator .p-disabled {
   @apply cursor-not-allowed opacity-40;
 }
 
-.paginator .p-paginator button:focus-visible {
+.p-paginator button:focus-visible {
   @apply outline-2 outline-offset-2 outline-indigo-400;
+}
+
+@media (max-width: 640px) {
+  .p-paginator.p-component {
+    @apply w-full justify-start;
+  }
+
+  .p-paginator .p-paginator-first,
+  .p-paginator .p-paginator-prev,
+  .p-paginator .p-paginator-next,
+  .p-paginator .p-paginator-last,
+  .p-paginator .p-paginator-page {
+    @apply size-9;
+  }
 }
 

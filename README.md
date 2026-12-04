@@ -1,38 +1,83 @@
-# vuecompositionapi
+# MiniBlog
 
-This template should help get you started developing with Vue 3 in Vite.
+Пет-проект: небольшой блог с публичной лентой и админ-панелью на Vue 3.
 
-## Recommended IDE Setup
+## Возможности
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- лента публикаций с пагинацией (PrimeVue Paginator);
+- страница поста с навигацией «предыдущий / следующий» и листанием стрелками `←` `→`;
+- админ-панель: создание, редактирование и удаление постов;
+- регистрация и вход с проверкой данных по `db.json`;
+- адаптивная вёрстка под мобильные и десктоп;
+- единый дизайн: Montserrat, zinc/indigo, карточки с мягкими тенями.
 
-## Recommended Browser Setup
+## Стек
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Vue 3** — Composition API, `<script setup>`;
+- **Vite** — dev-сервер и сборка;
+- **Vue Router** — маршруты и guard для админки;
+- **Pinia** — состояние постов и авторизации;
+- **Tailwind CSS 4** — стили и адаптив;
+- **PrimeVue 5** — Paginator;
+- **Axios** — HTTP-запросы;
+- **json-server** — тестовый REST API из `db.json`.
 
-## Customize configuration
+## Запуск
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Нужны два терминала.
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+```sh
+# терминал 1 — тестовый API на http://localhost:3000
+npm run db
+```
 
 ```sh
+# терминал 2 — dev-сервер Vite
 npm run dev
 ```
 
-### Compile and Minify for Production
+После запуска открой адрес, который выведет Vite (обычно `http://localhost:5173`).
 
-```sh
-npm run build
+## Переменные окружения
+
+Скопируй `.env.example` в `.env` и при необходимости поменяй адрес API:
+
+```env
+VITE_API_URL=http://localhost:3000
 ```
+
+## Скрипты
+
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | запускает dev-сервер Vite |
+| `npm run db` | поднимает json-server на порту 3000 |
+| `npm run build` | собирает production-версию в `dist` |
+| `npm run preview` | локально предпросматривает сборку |
+
+## Структура
+
+```text
+src/
+├─ api/          # axios-инстанс
+├─ assets/       # глобальные стили и шрифты
+├─ layouts/      # ClientLayout и AdminLayout
+├─ pages/
+│  ├─ admin/     # дашборд и CRUD постов
+│  ├─ auth/      # вход и регистрация
+│  └─ posts/     # лента и страница поста
+├─ router/       # маршруты и guard
+└─ stores/       # Pinia: auth, post
+```
+
+## Демо-авторизация
+
+Это учебный проект. Пользователи и пароли хранятся в `db.json` **в открытом виде**, проверка выполняется на клиенте, а сессия — в `localStorage`. Так делать нельзя в реальном продукте: нужен бэкенд с хешированием паролей (bcrypt/argon2), HTTPS и серверная проверка доступа.
+
+## Данные
+
+`db.json` содержит коллекции `post` (20 публикаций) и `users`. json-server сам генерирует `id` при создании записей.
