@@ -2,6 +2,10 @@
 
 Пет-проект: небольшой блог с публичной лентой и админ-панелью на Vue 3.
 
+**Демо:** https://smnlbdv.github.io/vuecompositionapi/
+
+> API на Render бесплатном тарифе засыпает после простоя — первый запрос может занять до минуты.
+
 ## Возможности
 
 - лента публикаций с пагинацией (PrimeVue Paginator);
@@ -69,34 +73,36 @@ Start Command: npx json-server db.json --host 0.0.0.0 --port $PORT
 Health Check Path: /post/1
 ```
 
-После деплоя скопируй публичный адрес вида `https://miniblog-api.onrender.com`.
+Текущий деплой использует адрес:
+
+```text
+https://miniblog-api-v5gz.onrender.com
+```
+
+Он прописан по умолчанию в `.github/workflows/deploy-pages.yml`.
 
 > На бесплатном тарифе Render сервис засыпает после простоя, а изменения в `db.json` могут сбрасываться при перезапуске. Для постоянного хранения нужен платный persistent disk или настоящая база данных.
 
-### 2. Настроить GitHub Pages
+### 2. GitHub Pages
 
-В репозитории: **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+Workflow `.github/workflows/deploy-pages.yml` собирает проект и публикует его при каждом пуше в `main`. Если Pages ещё не включён, `actions/configure-pages` включает его автоматически.
 
-```text
-Name:  VITE_API_URL
-Value: https://miniblog-api.onrender.com
-```
-
-Затем **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-
-Workflow `.github/workflows/deploy-pages.yml` собирает проект и публикует его. Если Pages ещё не включён, `actions/configure-pages` попробует включить его автоматически.
-
-Запустить деплой можно вручную: **Actions → Deploy to GitHub Pages → Run workflow**. Он также запускается при каждом пуше в `main`.
-
-Сайт будет доступен по адресу:
+Сайт доступен по адресу:
 
 ```text
-https://<username>.github.io/<repo>/
+https://smnlbdv.github.io/vuecompositionapi/
 ```
 
 Для клиентских маршрутов вроде `/posts/2` workflow копирует `index.html` в `404.html`, поэтому прямые ссылки на страницы постов тоже открываются.
 
-> Если `VITE_API_URL` не задан, workflow не упадёт: он покажет уведомление и пропустит сборку/деплой, чтобы не публиковать заведомо нерабочий сайт. После добавления переменной запусти его ещё раз.
+Если API переедет на другой адрес, добавь переменную репозитория — она переопределит значение по умолчанию:
+
+**Settings → Secrets and variables → Actions → Variables → New repository variable**
+
+```text
+Name:  VITE_API_URL
+Value: https://<новый-адрес-api>
+```
 
 ## Скрипты
 

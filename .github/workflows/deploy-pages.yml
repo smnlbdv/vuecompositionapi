@@ -14,25 +14,13 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.api.outputs.ready }}
-    steps:
-      - name: Check API URL
-        id: api
-        run: |
-          if [ -n "${{ vars.VITE_API_URL }}" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=VITE_API_URL is not set::Сначала задеплойте API на Render, затем добавьте переменную VITE_API_URL в Settings → Secrets and variables → Actions → Variables и запустите workflow снова."
-          fi
+env:
+  # Адрес API на Render. Можно переопределить переменной репозитория
+  # VITE_API_URL (Settings → Secrets and variables → Actions → Variables).
+  VITE_API_URL: ${{ vars.VITE_API_URL || 'https://miniblog-api-v5gz.onrender.com' }}
 
+jobs:
   build:
-    needs: check
-    if: needs.check.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -49,8 +37,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
