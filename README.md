@@ -50,6 +50,54 @@ npm run dev
 VITE_API_URL=http://localhost:3000
 ```
 
+## Деплой: GitHub Pages + Render
+
+Проект разделён на две части:
+
+- **фронтенд** собирается в статику и публикуется на GitHub Pages;
+- **API** (`json-server`) запускается отдельным web-service на [Render](https://render.com).
+
+### 1. Поднять API на Render
+
+В Render: **New → Blueprint**, подключить этот репозиторий. Render прочитает `render.yaml` и создаст сервис `miniblog-api`.
+
+Если Blueprint не используется, создай **New → Web Service** с настройками:
+
+```text
+Build Command: npm ci
+Start Command: npx json-server db.json --host 0.0.0.0 --port $PORT
+Health Check Path: /post/1
+```
+
+После деплоя скопируй публичный адрес вида `https://miniblog-api.onrender.com`.
+
+> На бесплатном тарифе Render сервис засыпает после простоя, а изменения в `db.json` могут сбрасываться при перезапуске. Для постоянного хранения нужен платный persistent disk или настоящая база данных.
+
+### 2. Настроить GitHub Pages
+
+В репозитории: **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+
+```text
+Name:  VITE_API_URL
+Value: https://miniblog-api.onrender.com
+```
+
+Затем **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Workflow `.github/workflows/deploy-pages.yml` собирает проект и публикует его. Если Pages ещё не включён, `actions/configure-pages` попробует включить его автоматически.
+
+Запустить деплой можно вручную: **Actions → Deploy to GitHub Pages → Run workflow**. Он также запускается при каждом пуше в `main`.
+
+Сайт будет доступен по адресу:
+
+```text
+https://<username>.github.io/<repo>/
+```
+
+Для клиентских маршрутов вроде `/posts/2` workflow копирует `index.html` в `404.html`, поэтому прямые ссылки на страницы постов тоже открываются.
+
+> Если `VITE_API_URL` не задан, workflow не упадёт: он покажет уведомление и пропустит сборку/деплой, чтобы не публиковать заведомо нерабочий сайт. После добавления переменной запусти его ещё раз.
+
 ## Скрипты
 
 | Команда | Что делает |

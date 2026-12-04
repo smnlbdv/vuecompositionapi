@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: miniblog-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npx json-server db.json --host 0.0.0.0 --port $PORT
+    healthCheckPath: /post/1
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
